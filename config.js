@@ -21,16 +21,23 @@ const road2 = {
 }
 
 const roadStrips = {
-  width: 40,
-  height: 100,
+  width: 30,
+  height: 50,
   gap: 60,
   speed: 2
+}
+
+const obstacle = {
+  width: 60,
+  height: 100,
+  speed: 5
 }
 
 const colorPalette = {
   background: { r: 0, g: 100, b: 0, a: 255 },
   road: { r: 20, g: 20, b: 20, a: 255 },
-  roadStrips: { r: 255, g: 255, b: 255, a: 255 }
+  roadStrips: { r: 255, g: 255, b: 255, a: 255 },
+  obstacle: { r: 255, g: 15, b: 105, a: 255 }
 }
 
 module.exports = {
@@ -38,5 +45,6 @@ module.exports = {
   road1,
   road2,
   roadStrips,
-  colorPalette
+  colorPalette,
+  obstacle
 }

@@ -1,5 +1,4 @@
 const r = require("raylib");
-const { roadStrips } = require("./config.js");
 
 const createRoad = function (roadConfig, color) {
   return { ...roadConfig, color };
@@ -41,15 +40,11 @@ const createNewStrip = function (strips, stripConfig) {
 }
 
 const handleStripOutOfBound = function (strips, stripConfig) {
-  for (const strip of strips) {
-    if (isStripOutsideBound(strip.y, strip.height)) {
-      const newStrip = createNewStrip(strips, stripConfig);
+  if (isStripOutsideBound(strips.at(-1).y, strips.at(-1).height)) {
+    const newStrip = createNewStrip(strips, stripConfig);
 
-      strips.unshift(newStrip);
-      strips.pop();
-
-      break;
-    }
+    strips.unshift(newStrip);
+    strips.pop();
   }
 
   return strips;
