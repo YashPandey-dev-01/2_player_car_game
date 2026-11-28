@@ -29,22 +29,20 @@ const createRoadStrips = function (roadStripsConfig, road, color, n) {
 }
 
 const isStripOutsideBound = function (yPos, height) {
-  const windowHeight = r.GetScreenHeight();
-
-  return yPos - height > windowHeight;
+  return yPos + height < 0;
 }
 
 const createNewStrip = function (strips, stripConfig) {
-  const y = strips[0].y - (stripConfig.gap + stripConfig.height);
-  return { ...strips[0], y };
+  const y = strips.at(-1).y + (stripConfig.gap + stripConfig.height);
+  return { ...strips.at(-1), y };
 }
 
 const handleStripOutOfBound = function (strips, stripConfig) {
-  if (isStripOutsideBound(strips.at(-1).y, strips.at(-1).height)) {
+  if (isStripOutsideBound(strips[0].y, strips[0].height)) {
     const newStrip = createNewStrip(strips, stripConfig);
 
-    strips.unshift(newStrip);
-    strips.pop();
+    strips.push(newStrip);
+    strips.shift();
   }
 
   return strips;
@@ -52,7 +50,7 @@ const handleStripOutOfBound = function (strips, stripConfig) {
 
 const updateStripsPos = function (strips, stripConfig) {
   for (const strip of strips) {
-    strip.y += stripConfig.speed;
+    strip.y -= stripConfig.speed;
   }
 
   return strips;
