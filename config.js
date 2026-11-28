@@ -21,23 +21,41 @@ const road2 = {
 }
 
 const roadStrips = {
-  width: 30,
-  height: 50,
-  gap: 60,
-  speed: 2
+  width: 10,
+  height: 70,
+  gap: 150,
+  speed: 10
 }
 
 const obstacle = {
   width: 60,
   height: 100,
-  speed: 5
+  speed: 7
+}
+
+const car1 = {
+  x: road1.x + 20,
+  y: screen.height - 250,
+  height: 100,
+  width: 60,
+  movementSpeed: 7
+}
+
+const car2 = {
+  x: road2.x + 20,
+  y: screen.height - 250,
+  height: 100,
+  width: 60,
+  movementSpeed: 7
 }
 
 const colorPalette = {
   background: { r: 0, g: 100, b: 0, a: 255 },
   road: { r: 20, g: 20, b: 20, a: 255 },
-  roadStrips: { r: 255, g: 255, b: 255, a: 255 },
-  obstacle: { r: 255, g: 15, b: 105, a: 255 }
+  roadStrips: { r: 200, g: 200, b: 200, a: 255 },
+  obstacle: { r: 255, g: 15, b: 105, a: 255 },
+  player: { r: 10, g: 255, b: 105, a: 255 },
+  gameOver: { r: 100, g: 100, b: 100, a: 255 },
 }
 
 module.exports = {
@@ -46,5 +64,7 @@ module.exports = {
   road2,
   roadStrips,
   colorPalette,
-  obstacle
+  obstacle,
+  car1,
+  car2
 }

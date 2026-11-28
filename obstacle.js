@@ -1,11 +1,5 @@
 const r = require("raylib");
-const { road1, obstacle } = require("./config");
-
-const getRandomNumber = function (lowerBound, upperBound) {
-  const randomNumberInRange = lowerBound + Math.random() * (upperBound - lowerBound);
-
-  return Math.round(randomNumberInRange);
-}
+const { getRandomNumber } = require("./math.js")
 
 const create = function (obstacleConfig, road, color) {
   const lowerBoundX = road.x;
