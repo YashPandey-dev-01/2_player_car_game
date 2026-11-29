@@ -15,35 +15,43 @@ const tearDown = function (world) {
   r.UnloadTexture(world.carTexture);
   r.UnloadTexture(world.obsTexture);
   r.UnloadTexture(world.backgroundTexture);
+
   r.CloseWindow();
 }
 
 const initializeGame = function () {
+  const color = c.colorPalette;
   const boundaryWidth = c.roadStrips.boundaryStripsWidth;
 
   c.roadStrips.speed = c.roadStrips.initialSpeed;
   c.obstacle.speed = c.obstacle.initialSpeed;
 
-  const road1 = road.createRoad(c.road1, c.colorPalette.road);
-  const road2 = road.createRoad(c.road2, c.colorPalette.road);
+  const road1 = road.createRoad(c.road1, color.road);
+  const road2 = road.createRoad(c.road2, color.road);
 
-  const roadStrips1 = road.createRoadStrips(c.roadStrips, road1, c.colorPalette.roadStrips, 15);
-  const roadStrips2 = road.createRoadStrips(c.roadStrips, road2, c.colorPalette.roadStrips, 15);
+  const roadStrips1 = road.createRoadStrips(c.roadStrips, road1, color.roadStrips, 15);
+  const roadStrips2 = road.createRoadStrips(c.roadStrips, road2, color.roadStrips, 15);
 
-  const obstacleCars1 = [obstacle.create(c.obstacle, c.road1, c.colorPalette.obstacle, boundaryWidth)];
-  const obstacleCars2 = [obstacle.create(c.obstacle, c.road2, c.colorPalette.obstacle, boundaryWidth)];
+  const obstacleCars1 = [obstacle.create(c.obstacle, c.road1, color.obstacle, boundaryWidth)];
+  const obstacleCars2 = [obstacle.create(c.obstacle, c.road2, color.obstacle, boundaryWidth)];
 
-  const car1 = playersCar.create(c.car1, c.colorPalette.player);
-  const car2 = playersCar.create(c.car2, c.colorPalette.player);
+  const car1 = playersCar.create(c.car1, color.player);
+  const car2 = playersCar.create(c.car2, color.player);
 
   const boundaryLines = road.createBoundaries(road1, road2, boundaryWidth);
 
-  const game = { isOver: false, player1Win: false, player2Win: false, score: 0, speedIncreasePoint: 1500 };
+  const game = {
+    isOver: false,
+    player1Win: false,
+    player2Win: false,
+    score: 0,
+    speedIncreasePoint: 1500
+  };
 
   const carTexture = r.LoadTexture("./images/player.png");
   const obsTexture = r.LoadTexture("./images/obs.png");
   const backgroundTexture = r.LoadTexture("./images/ground.png");
-  console.log(carTexture);
+
   return {
     road1,
     road2,
@@ -106,18 +114,14 @@ const isGameOver = function ({ obstacleCars1, obstacleCars2, car1, car2, game })
   return game;
 }
 
-// const findCurrentScore = function (currentScore) {
-//   return currentScore + 1 * r.GetFrameTime();
-// }
-
 const update = function (world) {
-  // console.log(world.game.score);
   isGameOver(world);
 
   if (world.game.isOver) {
     if (r.IsKeyPressed(r.KEY_R)) {
       Object.assign(world, initializeGame());
     }
+
     return;
   }
 
@@ -126,15 +130,26 @@ const update = function (world) {
   world.roadStrips1 = road.updateRoadStrips(world.roadStrips1, c.roadStrips, world.game);
   world.roadStrips2 = road.updateRoadStrips(world.roadStrips2, c.roadStrips, world.game);
 
-  world.obstacleCars1 = obstacle.update(world.obstacleCars1, c.obstacle, world.road1, boundaryWidth, world.game);
-  world.obstacleCars2 = obstacle.update(world.obstacleCars2, c.obstacle, world.road2, boundaryWidth, world.game);
+  world.obstacleCars1 = obstacle.update(
+    world.obstacleCars1,
+    c.obstacle,
+    world.road1,
+    boundaryWidth,
+    world.game
+  );
+
+  world.obstacleCars2 = obstacle.update(
+    world.obstacleCars2,
+    c.obstacle,
+    world.road2,
+    boundaryWidth,
+    world.game
+  );
 
   world.car1 = playersCar.updateCar1(world.car1, world.road1);
   world.car2 = playersCar.updateCar2(world.car2, world.road2);
 
   world.game.score += 1;
-  console.log("score -", world.game.score);
-  console.log("speed", c.obstacle.speed);
 }
 
 const drawGameOver = function (game) {
@@ -182,8 +197,6 @@ const draw = function (world) {
   playersCar.draw(world.car1, world.carTexture);
   playersCar.draw(world.car2, world.carTexture);
 
-
-
   r.EndDrawing();
 }
 
@@ -208,7 +221,6 @@ const sketch = function () {
 const main = function () {
   setup();
   const world = sketch();
-
   tearDown(world);
 }
 

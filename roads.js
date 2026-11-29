@@ -57,6 +57,7 @@ const createRoadStrips = function (roadStripsConfig, road, color, n) {
   for (let i = 0; i < n; i++) {
     const stripY = i * (roadStripsConfig.height + roadStripsConfig.gap);
     const strip = createStrip(roadStripsConfig, road, color, stripY);
+
     strips.push(strip);
   }
 
@@ -71,6 +72,7 @@ const isStripOutsideBound = function (yPos, height) {
 
 const createNewStrip = function (strips, stripConfig) {
   const y = strips[0].y - (stripConfig.gap + stripConfig.height);
+
   return { ...strips[0], y };
 }
 
@@ -95,6 +97,7 @@ const findSpeed = function (game, speed) {
 
 const updateStripsPos = function (strips, stripConfig, game) {
   stripConfig.speed = findSpeed(game, stripConfig.speed);
+
   for (const strip of strips) {
     strip.y += stripConfig.speed;
   }

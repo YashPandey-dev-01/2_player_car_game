@@ -39,6 +39,7 @@ const addNewObstacle = function (obstacles, obstacleConfig, road, boundaryWidth)
   if (isObstacleInScreen(obstacles[0].y)) {
     const obsColor = obstacles[0].color;
     const newObs = create(obstacleConfig, road, obsColor, boundaryWidth);
+
     obstacles.unshift(newObs);
   }
 
@@ -51,6 +52,7 @@ const findSpeed = function (game, speed) {
 
 const updateobstaclesPos = function (obstacles, obstacleConfig, game) {
   obstacleConfig.speed = findSpeed(game, obstacleConfig.speed);
+
   for (const obs of obstacles) {
     obs.y += obstacleConfig.speed;
   }
