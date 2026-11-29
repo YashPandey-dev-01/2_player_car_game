@@ -43,7 +43,7 @@ const initializeGame = function () {
   const carTexture = r.LoadTexture("./images/player.png");
   const obsTexture = r.LoadTexture("./images/obs.png");
   const backgroundTexture = r.LoadTexture("./images/ground.png");
-
+  console.log(carTexture);
   return {
     road1,
     road2,
@@ -112,7 +112,7 @@ const isGameOver = function ({ obstacleCars1, obstacleCars2, car1, car2, game })
 
 const update = function (world) {
   // console.log(world.game.score);
-  // isGameOver(world);
+  isGameOver(world);
 
   if (world.game.isOver) {
     if (r.IsKeyPressed(r.KEY_R)) {
