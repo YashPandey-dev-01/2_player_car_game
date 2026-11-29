@@ -1,10 +1,10 @@
 const screen = {
   width: 1720,
-  height: 1035,
+  height: 1000,
   fps: 60
 }
 
-const roadsWidth = 400;
+const roadsWidth = 600;
 
 const road1 = {
   x: (0.25 * screen.width) - (0.5 * roadsWidth),
@@ -21,31 +21,34 @@ const road2 = {
 }
 
 const roadStrips = {
-  width: 10,
+  width: 20,
   height: 70,
   gap: 150,
-  speed: 10
+  speed: 0,
+  initialSpeed: 10,
+  boundaryStripsWidth: 30
 }
 
 const obstacle = {
-  width: 60,
+  width: 100,
   height: 100,
-  speed: 7
+  initialSpeed: 10,
+  speed: 0
 }
 
 const car1 = {
   x: road1.x + 20,
   y: screen.height - 250,
-  height: 100,
-  width: 60,
+  height: 150,
+  width: 150,
   movementSpeed: 7
 }
 
 const car2 = {
   x: road2.x + 20,
   y: screen.height - 250,
-  height: 100,
-  width: 60,
+  height: 150,
+  width: 150,
   movementSpeed: 7
 }
 

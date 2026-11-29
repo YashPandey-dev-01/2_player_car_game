@@ -28,8 +28,12 @@ const updateCar2 = function (car, road) {
   return car;
 }
 
-const draw = function (car) {
-  r.DrawRectangle(car.x, car.y, car.width, car.height, car.color);
+const draw = function (car, texture) {
+  const source = { x: 0, y: 0, width: texture.width, height: texture.height };
+  const destination = { x: car.x, y: car.y, width: car.width, height: car.height };
+  const origin = r.Vector2(0, 0);
+
+  r.DrawTexturePro(texture, source, destination, origin, 0, r.WHITE);
 }
 
 module.exports = {
