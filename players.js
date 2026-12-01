@@ -4,24 +4,20 @@ const create = function (carConfig, color) {
   return { ...carConfig, color };
 }
 
-const updateCar1 = function (car, road) {
-  if (r.IsKeyDown(r.KEY_A) && car.x > road.x) {
-    car.x -= car.movementSpeed;
-  }
-
-  if (r.IsKeyDown(r.KEY_D) && car.x + car.width < road.x + road.width) {
-    car.x += car.movementSpeed;
-  }
-
-  return car;
+const isCarInsideLeftEdge = function (carX, roadX) {
+  return carX > roadX;
 }
 
-const updateCar2 = function (car, road) {
-  if (r.IsKeyDown(r.KEY_LEFT) && car.x > road.x) {
+const isCarInsideRightEdge = function (carX, carWidth, roadX, roadWidth) {
+  return carX + carWidth < roadX + roadWidth;
+}
+
+const update = function (car, road) {
+  if (r.IsKeyDown(car.moveLeftKey) && isCarInsideLeftEdge(car.x, road.x)) {
     car.x -= car.movementSpeed;
   }
 
-  if (r.IsKeyDown(r.KEY_RIGHT) && car.x + car.width < road.x + road.width) {
+  if (r.IsKeyDown(car.moveRightKey) && isCarInsideRightEdge(car.x, car.width, road.x, road.width)) {
     car.x += car.movementSpeed;
   }
 
@@ -39,6 +35,5 @@ const draw = function (car, texture) {
 module.exports = {
   create,
   draw,
-  updateCar1,
-  updateCar2
+  update
 }

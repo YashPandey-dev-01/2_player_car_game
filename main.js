@@ -3,7 +3,7 @@ const c = require("./config.js");
 const road = require("./roads.js");
 const obstacle = require("./obstacle.js")
 const playersCar = require("./players.js");
-const { areRectsCollided, getRandomNumber } = require("./math.js")
+const { areRectsCollided } = require("./math.js")
 
 const setup = function () {
   r.SetTraceLogLevel(r.LOG_NONE);
@@ -146,15 +146,15 @@ const update = function (world) {
     world.game
   );
 
-  world.car1 = playersCar.updateCar1(world.car1, world.road1);
-  world.car2 = playersCar.updateCar2(world.car2, world.road2);
+  world.car1 = playersCar.update(world.car1, world.road1);
+  world.car2 = playersCar.update(world.car2, world.road2);
 
   world.game.score += 1;
 }
 
 const drawGameOver = function (game) {
   r.DrawRectangle(0, 0, c.screen.width, c.screen.height, c.colorPalette.gameOver);
-  r.DrawText("Game Over", 100, 100, 300, r.RED);
+  r.DrawText("Game Over", 100, 100, 300, r.SKYBLUE);
 
   if (game.player1Win && game.player2Win) {
     r.DrawText("Match Drawn", 500, 500, 100, r.BLACK);

@@ -1,3 +1,5 @@
+const r = require("raylib");
+
 const screen = {
   width: 1720,
   height: 1000,
@@ -41,7 +43,9 @@ const car1 = {
   y: screen.height - 250,
   height: 150,
   width: 150,
-  movementSpeed: 7
+  movementSpeed: 7,
+  moveLeftKey: r.KEY_A,
+  moveRightKey: r.KEY_D
 }
 
 const car2 = {
@@ -49,7 +53,9 @@ const car2 = {
   y: screen.height - 250,
   height: 150,
   width: 150,
-  movementSpeed: 7
+  movementSpeed: 7,
+  moveLeftKey: r.KEY_LEFT,
+  moveRightKey: r.KEY_RIGHT
 }
 
 const colorPalette = {
