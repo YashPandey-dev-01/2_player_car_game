@@ -50,7 +50,7 @@ const initializeGame = function () {
 
   const carTexture = r.LoadTexture("./images/player.png");
   const obsTexture = r.LoadTexture("./images/obs.png");
-  const backgroundTexture = r.LoadTexture("./images/ground.png");
+  const backgroundTexture = r.LoadTexture("./images/background.png");
 
   return {
     road1,
@@ -181,7 +181,11 @@ const draw = function (world) {
   }
 
   r.DrawTexture(world.backgroundTexture, 0, 0, r.WHITE);
-  r.DrawTexture(world.backgroundTexture, 900, 0, r.WHITE);
+
+  const source = { x: 0, y: 0, width: world.backgroundTexture.width, height: world.backgroundTexture.height };
+  const destination = { x: 0, y: 0, width: c.screen.width, height: c.screen.height };
+  const origin = r.Vector2(0, 0);
+  r.DrawTexturePro(world.backgroundTexture, source, destination, origin, 0, r.WHITE);
 
   road.drawRoad(world.road1);
   road.drawRoad(world.road2);
