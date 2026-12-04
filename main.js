@@ -23,18 +23,8 @@ const tearDown = function (world) {
 }
 
 const initializeGame = function () {
-  const carTexture = r.LoadTexture("./images/player.png");
-  // const obsTexture = r.LoadTexture("./images/obs.png");
+  const carTexture = r.LoadTexture("./images/car.png");
   const backgroundTexture = r.LoadTexture("./images/background.png");
-
-  const obsTextures = [
-    r.LoadTexture("./images/obs.png"),
-    // r.LoadTexture("./images/obs1.png"),
-    // r.LoadTexture("./images/obs2.png"),
-    // r.LoadTexture("./images/obs3.png"),
-    // r.LoadTexture("./images/obs4.png"),
-    // r.LoadTexture("./images/obs5.png")
-  ];
 
   const color = c.colorPalette;
   const boundaryWidth = c.roadStrips.boundaryStripsWidth;
@@ -48,10 +38,8 @@ const initializeGame = function () {
   const roadStrips1 = road.createRoadStrips(c.roadStrips, road1, color.roadStrips, 15);
   const roadStrips2 = road.createRoadStrips(c.roadStrips, road2, color.roadStrips, 15);
 
-  // const obstacleCars1 = [obstacle.create(c.obstacle, c.road1, color.obstacle, boundaryWidth)];
-  // const obstacleCars2 = [obstacle.create(c.obstacle, c.road2, color.obstacle, boundaryWidth)];
-  const obstacleCars1 = [obstacle.create(c.obstacle, c.road1, color.obstacle, boundaryWidth, obsTextures)];
-  const obstacleCars2 = [obstacle.create(c.obstacle, c.road2, color.obstacle, boundaryWidth, obsTextures)];
+  const obstacleCars1 = [obstacle.create(c.obstacle, c.road1, boundaryWidth)];
+  const obstacleCars2 = [obstacle.create(c.obstacle, c.road2, boundaryWidth)];
 
   const car1 = playersCar.create(c.car1, color.player);
   const car2 = playersCar.create(c.car2, color.player);
@@ -78,34 +66,24 @@ const initializeGame = function () {
     car2,
     game,
     carTexture,
-    obsTextures,
     boundaryLines,
     backgroundTexture
   };
 }
 
-const getObsCarShape = function (rect) {
+const getCarOriginalShape = function (rect) {
   return {
-    x: rect.x + 17,
-    y: rect.y + 7,
+    x: rect.x + 16,
+    y: rect.y + 10,
     width: rect.width - 34,
-    height: rect.height - 18
-  }
-}
-
-const getPlayerCarShape = function (rect) {
-  return {
-    x: rect.x + 45,
-    y: rect.y + 17,
-    width: rect.width - 92,
-    height: rect.height - 37
+    height: rect.height - 15
   }
 }
 
 const isCarCollided = function (obstacles, car) {
   for (const obs of obstacles) {
-    const obsCar = getObsCarShape(obs);
-    const playerCar = getPlayerCarShape(car);
+    const obsCar = getCarOriginalShape(obs);
+    const playerCar = getCarOriginalShape(car);
 
     if (areRectsCollided(obsCar, playerCar)) {
       return true;
@@ -189,7 +167,7 @@ const drawGameOver = function (game) {
 
 const draw = function (world) {
   r.BeginDrawing();
-  r.ClearBackground(c.colorPalette.background);
+  r.ClearBackground(r.WHITE);
 
   if (world.game.isOver) {
     drawGameOver(world.game);
@@ -212,8 +190,8 @@ const draw = function (world) {
 
   road.drawBoundaries(world.boundaryLines, c.colorPalette.roadStrips);
 
-  obstacle.draw(world.obstacleCars1);
-  obstacle.draw(world.obstacleCars2);
+  obstacle.draw(world.obstacleCars1, world.carTexture);
+  obstacle.draw(world.obstacleCars2, world.carTexture);
 
   playersCar.draw(world.car1, world.carTexture);
   playersCar.draw(world.car2, world.carTexture);

@@ -1,21 +1,21 @@
 const r = require("raylib");
 const { getRandomNumber } = require("./math.js")
 
-const create = function (obstacleConfig, road, color, boundaryWidth, textures) {
+const create = function (obstacleConfig, road, boundaryWidth) {
   const lowerBoundX = road.x + boundaryWidth;
   const upperBoundY = road.x + road.width - obstacleConfig.width - boundaryWidth;
 
   const x = getRandomNumber(lowerBoundX, upperBoundY);
   const y = getRandomNumber(-500, -300);
-  const textureIndex = getRandomNumber(0, textures.length - 1);
+
+  const colorIndex = getRandomNumber(0, obstacleConfig.carColors.length - 1);
 
   return {
     x,
     y,
     width: obstacleConfig.width,
     height: obstacleConfig.height,
-    color,
-    texture: textures[textureIndex]
+    color: obstacleConfig.carColors[colorIndex]
   }
 }
 
@@ -39,9 +39,7 @@ const isObstacleInScreen = function (yPos) {
 
 const addNewObstacle = function (obstacles, obstacleConfig, road, boundaryWidth, textures) {
   if (isObstacleInScreen(obstacles[0].y)) {
-    const obsColor = obstacles[0].color;
-    const newObs = create(obstacleConfig, road, obsColor, boundaryWidth, textures);
-
+    const newObs = create(obstacleConfig, road, boundaryWidth);
     obstacles.unshift(newObs);
   }
 
@@ -61,6 +59,7 @@ const updateobstaclesPos = function (obstacles, obstacleConfig, game) {
 
   return obstacles;
 }
+
 const update = function (obstacles, obstacleConfig, road, boundaryWidth, game, textures) {
   obstacles = updateobstaclesPos(obstacles, obstacleConfig, game)
   obstacles = addNewObstacle(obstacles, obstacleConfig, road, boundaryWidth, textures);
@@ -69,14 +68,13 @@ const update = function (obstacles, obstacleConfig, road, boundaryWidth, game, t
   return obstacles;
 }
 
-const draw = function (obstacles) {
+const draw = function (obstacles, texture) {
   for (const obs of obstacles) {
-    const texture = obs.texture;
     const source = { x: 0, y: 0, width: texture.width, height: texture.height };
     const destination = { x: obs.x, y: obs.y, width: obs.width, height: obs.height };
     const origin = r.Vector2(0, 0);
 
-    r.DrawTexturePro(texture, source, destination, origin, 0, r.WHITE);
+    r.DrawTexturePro(texture, source, destination, origin, 0, obs.color);
   }
 }
 
@@ -84,4 +82,4 @@ module.exports = {
   create,
   draw,
   update
-}
+} 

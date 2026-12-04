@@ -1,7 +1,7 @@
 const r = require("raylib");
 
-const create = function (carConfig, color) {
-  return { ...carConfig, color };
+const create = function (carConfig) {
+  return { ...carConfig };
 }
 
 const isCarInsideLeftEdge = function (carX, roadX) {
@@ -29,7 +29,7 @@ const draw = function (car, texture) {
   const destination = { x: car.x, y: car.y, width: car.width, height: car.height };
   const origin = r.Vector2(0, 0);
 
-  r.DrawTexturePro(texture, source, destination, origin, 0, r.WHITE);
+  r.DrawTexturePro(texture, source, destination, origin, 0, car.color);
 }
 
 module.exports = {

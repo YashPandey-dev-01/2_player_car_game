@@ -32,18 +32,20 @@ const roadStrips = {
 }
 
 const obstacle = {
-  width: 100,
-  height: 100,
+  width: 90,
+  height: 120,
   initialSpeed: 10,
-  speed: 0
+  speed: 0,
+  carColors: [r.PINK, r.WHITE, r.GREEN, r.ORANGE, r.RAYWHITE, r.VIOLET, r.MAROON]
 }
 
 const car1 = {
   x: road1.x + 20,
   y: screen.height - 250,
-  height: 150,
-  width: 150,
+  height: 120,
+  width: 90,
   movementSpeed: 7,
+  color: { r: 41, g: 121, b: 255, a: 255 },
   moveLeftKey: r.KEY_A,
   moveRightKey: r.KEY_D
 }
@@ -51,19 +53,17 @@ const car1 = {
 const car2 = {
   x: road2.x + 20,
   y: screen.height - 250,
-  height: 150,
-  width: 150,
+  height: 120,
+  width: 90,
   movementSpeed: 7,
+  color: { r: 41, g: 121, b: 255, a: 255 },
   moveLeftKey: r.KEY_LEFT,
   moveRightKey: r.KEY_RIGHT
 }
 
 const colorPalette = {
-  background: { r: 0, g: 100, b: 0, a: 255 },
   road: { r: 40, g: 40, b: 40, a: 255 },
   roadStrips: { r: 200, g: 200, b: 200, a: 255 },
-  obstacle: { r: 255, g: 15, b: 105, a: 255 },
-  player: { r: 10, g: 255, b: 105, a: 255 },
   gameOver: { r: 100, g: 100, b: 100, a: 255 },
 }
 
