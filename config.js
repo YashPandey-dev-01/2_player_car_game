@@ -22,6 +22,11 @@ const road2 = {
   height: screen.height
 }
 
+const background = {
+  speed: 0,
+  initialSpeed: 10,
+}
+
 const roadStrips = {
   width: 20,
   height: 70,
@@ -75,5 +80,6 @@ module.exports = {
   colorPalette,
   obstacle,
   car1,
-  car2
+  car2,
+  background
 }
