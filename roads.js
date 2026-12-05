@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const createBoundaries = function (road1, road2, width) {
+const createBoundaries = (road1, road2, width) => {
   const height = r.GetScreenHeight();
   const boundaries = [];
 
@@ -35,11 +35,11 @@ const createBoundaries = function (road1, road2, width) {
   return boundaries;
 }
 
-const createRoad = function (roadConfig, color) {
+const createRoad = (roadConfig, color) => {
   return { ...roadConfig, color };
 }
 
-const createStrip = function (roadStripsConfig, road, color, yOfStrip) {
+const createStrip = (roadStripsConfig, road, color, yOfStrip) => {
   const x = road.x + ((0.5 * road.width) - (0.5 * roadStripsConfig.width));
 
   return {
@@ -51,7 +51,7 @@ const createStrip = function (roadStripsConfig, road, color, yOfStrip) {
   }
 }
 
-const createRoadStrips = function (roadStripsConfig, road, color, n) {
+const createRoadStrips = (roadStripsConfig, road, color, n) => {
   const strips = [];
 
   for (let i = 0; i < n; i++) {
@@ -64,19 +64,19 @@ const createRoadStrips = function (roadStripsConfig, road, color, n) {
   return strips;
 }
 
-const isStripOutsideBound = function (yPos, height) {
+const isStripOutsideBound = (yPos, height) => {
   const windowHeight = r.GetScreenHeight();
 
   return yPos - height > windowHeight;
 }
 
-const createNewStrip = function (strips, stripConfig) {
+const createNewStrip = (strips, stripConfig) => {
   const y = strips[0].y - (stripConfig.gap + stripConfig.height);
 
   return { ...strips[0], y };
 }
 
-const handleStripOutOfBound = function (strips, stripConfig) {
+const handleStripOutOfBound = (strips, stripConfig) => {
   for (const strip of strips) {
     if (isStripOutsideBound(strip.y, strip.height)) {
       const newStrip = createNewStrip(strips, stripConfig);
@@ -92,11 +92,13 @@ const handleStripOutOfBound = function (strips, stripConfig) {
 }
 
 
-const findSpeed = function (game, speed, maxSpeed) {
-  return Number.isInteger(game.score / game.speedIncreasePoint) && maxSpeed > speed ? speed + 1 : speed;
+const findSpeed = (game, speed, maxSpeed) => {
+  return Number.isInteger(game.score / game.speedIncreasePoint) && maxSpeed > speed ?
+    speed + 1 :
+    speed;
 }
 
-const updateStripsPos = function (strips, stripConfig, game) {
+const updateStripsPos = (strips, stripConfig, game) => {
   stripConfig.speed = findSpeed(game, stripConfig.speed, stripConfig.maxSpeed);
 
   for (const strip of strips) {
@@ -105,24 +107,25 @@ const updateStripsPos = function (strips, stripConfig, game) {
 
   return strips;
 }
-const updateRoadStrips = function (strips, stripConfig, game) {
+
+const updateRoadStrips = (strips, stripConfig, game) => {
   strips = updateStripsPos(strips, stripConfig, game)
   strips = handleStripOutOfBound(strips, stripConfig);
 
   return strips;
 }
 
-const drawRoad = function (road) {
+const drawRoad = (road) => {
   r.DrawRectangle(road.x, road.y, road.width, road.height, road.color);
 }
 
-const drawRoadStrips = function (strips) {
+const drawRoadStrips = (strips) => {
   for (const strip of strips) {
-    r.DrawRectangle(strip.x, strip.y, strip.width, strip.height, strip.color)
+    r.DrawRectangle(strip.x, strip.y, strip.width, strip.height, strip.color);
   }
 }
 
-const drawBoundaries = function (boundaries, color) {
+const drawBoundaries = (boundaries, color) => {
   for (const boundary of boundaries) {
     r.DrawRectangleRec(boundary, color);
   }
@@ -136,4 +139,4 @@ module.exports = {
   updateRoadStrips,
   createBoundaries,
   drawBoundaries
-}
+};

@@ -6,19 +6,17 @@ const screen = {
   fps: 60
 }
 
-const roadsWidth = 530;
-
 const road1 = {
   x: 220,
   y: 0,
-  width: roadsWidth,
+  width: 530,
   height: screen.height
 }
 
 const road2 = {
   x: 995,
   y: 0,
-  width: roadsWidth,
+  width: 530,
   height: screen.height
 }
 

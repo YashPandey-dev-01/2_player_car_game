@@ -1,18 +1,18 @@
 const r = require("raylib");
 
-const create = function (carConfig) {
+const create = (carConfig) => {
   return { ...carConfig };
 }
 
-const isCarInsideLeftEdge = function (carX, roadX) {
+const isCarInsideLeftEdge = (carX, roadX) => {
   return carX > roadX;
 }
 
-const isCarInsideRightEdge = function (carX, carWidth, roadX, roadWidth) {
+const isCarInsideRightEdge = (carX, carWidth, roadX, roadWidth) => {
   return carX + carWidth < roadX + roadWidth;
 }
 
-const update = function (car, road) {
+const update = (car, road) => {
   if (r.IsKeyDown(car.moveLeftKey) && isCarInsideLeftEdge(car.x, road.x)) {
     car.x -= car.movementSpeed;
   }
@@ -24,7 +24,7 @@ const update = function (car, road) {
   return car;
 }
 
-const draw = function (car, texture) {
+const draw = (car, texture) => {
   const source = { x: 0, y: 0, width: texture.width, height: texture.height };
   const destination = { x: car.x, y: car.y, width: car.width, height: car.height };
   const origin = r.Vector2(0, 0);

@@ -1,14 +1,13 @@
 const r = require("raylib");
-const { getRandomNumber } = require("./math.js")
 
-const create = function (obstacleConfig, road, boundaryWidth) {
+const create = (obstacleConfig, road, boundaryWidth) => {
   const lowerBoundX = road.x + boundaryWidth;
-  const upperBoundY = road.x + road.width - obstacleConfig.width - boundaryWidth;
+  const upperBoundX = road.x + road.width - obstacleConfig.width - boundaryWidth;
 
-  const x = getRandomNumber(lowerBoundX, upperBoundY);
-  const y = getRandomNumber(-500, -300);
+  const x = r.GetRandomValue(lowerBoundX, upperBoundX);
+  const y = r.GetRandomValue(-500, -300);
 
-  const colorIndex = getRandomNumber(0, obstacleConfig.carColors.length - 1);
+  const colorIndex = r.GetRandomValue(0, obstacleConfig.carColors.length - 1);
 
   return {
     x,
@@ -19,13 +18,13 @@ const create = function (obstacleConfig, road, boundaryWidth) {
   }
 }
 
-const isObstacleOutOfBound = function (yPos, height) {
+const isObstacleOutOfBound = (yPos, height) => {
   const windowHeight = r.GetScreenHeight();
 
   return yPos - height > windowHeight;
 }
 
-const handleObstacleOutOfBound = function (obstacles) {
+const handleObstacleOutOfBound = (obstacles) => {
   if (isObstacleOutOfBound(obstacles.at(-1).y, obstacles.at(-1).height)) {
     obstacles.pop();
   }
@@ -33,11 +32,11 @@ const handleObstacleOutOfBound = function (obstacles) {
   return obstacles;
 }
 
-const isObstacleInScreen = function (yPos) {
+const isObstacleInScreen = (yPos) => {
   return yPos > 0;
 }
 
-const addNewObstacle = function (obstacles, obstacleConfig, road, boundaryWidth, textures) {
+const addNewObstacle = (obstacles, obstacleConfig, road, boundaryWidth) => {
   if (isObstacleInScreen(obstacles[0].y)) {
     const newObs = create(obstacleConfig, road, boundaryWidth);
     obstacles.unshift(newObs);
@@ -46,11 +45,13 @@ const addNewObstacle = function (obstacles, obstacleConfig, road, boundaryWidth,
   return obstacles;
 }
 
-const findSpeed = function (game, speed, maxSpeed) {
-  return Number.isInteger(game.score / game.speedIncreasePoint) && maxSpeed > speed ? speed + 1 : speed;
+const findSpeed = (game, speed, maxSpeed) => {
+  return Number.isInteger(game.score / game.speedIncreasePoint) && maxSpeed > speed ?
+    speed + 1 :
+    speed;
 }
 
-const updateobstaclesPos = function (obstacles, obstacleConfig, game) {
+const updateobstaclesPos = (obstacles, obstacleConfig, game) => {
   obstacleConfig.speed = findSpeed(game, obstacleConfig.speed, obstacleConfig.maxSpeed);
 
   for (const obs of obstacles) {
@@ -60,15 +61,15 @@ const updateobstaclesPos = function (obstacles, obstacleConfig, game) {
   return obstacles;
 }
 
-const update = function (obstacles, obstacleConfig, road, boundaryWidth, game, textures) {
+const update = (obstacles, obstacleConfig, road, boundaryWidth, game) => {
   obstacles = updateobstaclesPos(obstacles, obstacleConfig, game)
-  obstacles = addNewObstacle(obstacles, obstacleConfig, road, boundaryWidth, textures);
+  obstacles = addNewObstacle(obstacles, obstacleConfig, road, boundaryWidth);
   obstacles = handleObstacleOutOfBound(obstacles);
 
   return obstacles;
 }
 
-const draw = function (obstacles, texture) {
+const draw = (obstacles, texture) => {
   for (const obs of obstacles) {
     const source = { x: 0, y: 0, width: texture.width, height: texture.height };
     const destination = { x: obs.x, y: obs.y, width: obs.width, height: obs.height };
