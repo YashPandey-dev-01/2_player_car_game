@@ -91,12 +91,13 @@ const handleStripOutOfBound = function (strips, stripConfig) {
   return strips;
 }
 
-const findSpeed = function (game, speed) {
-  return Number.isInteger(game.score / game.speedIncreasePoint) ? speed + 1 : speed;
+
+const findSpeed = function (game, speed, maxSpeed) {
+  return Number.isInteger(game.score / game.speedIncreasePoint) && maxSpeed > speed ? speed + 1 : speed;
 }
 
 const updateStripsPos = function (strips, stripConfig, game) {
-  stripConfig.speed = findSpeed(game, stripConfig.speed);
+  stripConfig.speed = findSpeed(game, stripConfig.speed, stripConfig.maxSpeed);
 
   for (const strip of strips) {
     strip.y += stripConfig.speed;

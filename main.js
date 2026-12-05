@@ -8,15 +8,17 @@ const { areRectsCollided } = require("./math.js")
 const setup = function () {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(c.screen.width, c.screen.height, "2 Player Car Game");
+  r.InitAudioDevice();
   r.SetTargetFPS(c.screen.fps);
 }
 
 const tearDown = function (world) {
+  r.CloseAudioDevice();
   r.UnloadTexture(world.carTexture);
 
   //fix it
   // world.obsTextures.map(r.UnloadTexture);
-
+  //sound
   // r.UnloadTexture(world.backgroundTexture);
 
   r.CloseWindow();
@@ -40,6 +42,8 @@ const createbackground = function (texture) {
 }
 
 const initializeGame = function () {
+  const gameSound = r.LoadMusicStream("sound.mp3");
+
   const carTexture = r.LoadTexture("./images/car.png");
   const backgroundTexture = r.LoadTexture("./images/background.png");
 
@@ -88,6 +92,7 @@ const initializeGame = function () {
     carTexture,
     boundaryLines,
     background,
+    gameSound
   };
 }
 
@@ -114,10 +119,10 @@ const isCarCollided = function (obstacles, car) {
 }
 
 const isGameOver = function ({ obstacleCars1, obstacleCars2, car1, car2, game }) {
-  if (isCarCollided(obstacleCars1, car1)) {
-    game.isOver = true;
-    game.player2Win = true;
-  }
+  // if (isCarCollided(obstacleCars1, car1)) {
+  //   game.isOver = true;
+  //   game.player2Win = true;
+  // }
 
   if (isCarCollided(obstacleCars2, car2)) {
     game.isOver = true;
@@ -128,12 +133,14 @@ const isGameOver = function ({ obstacleCars1, obstacleCars2, car1, car2, game })
 }
 
 //forBackground
-const findSpeed = function (game, speed) {
-  return Number.isInteger(game.score / game.speedIncreasePoint) ? speed + 1 : speed;
+
+const findSpeed = function (game, speed, maxSpeed) {
+  return Number.isInteger(game.score / game.speedIncreasePoint) && maxSpeed > speed ? speed + 1 : speed;
 }
 
+
 const updateBackground = function (background, backgroundConfig, game) {
-  backgroundConfig.speed = findSpeed(game, backgroundConfig.speed);
+  backgroundConfig.speed = findSpeed(game, backgroundConfig.speed, backgroundConfig.maxSpeed);
 
   for (const destination of background.destinations) {
     if (destination.y > r.GetScreenHeight()) {
@@ -149,7 +156,7 @@ const updateBackground = function (background, backgroundConfig, game) {
 }
 
 const update = function (world) {
-  // isGameOver(world);
+  isGameOver(world);
 
   if (world.game.isOver) {
     if (r.IsKeyPressed(r.KEY_R)) {
@@ -251,6 +258,8 @@ const loop = function (world) {
 
     update(world);
     draw(world);
+    r.PlayMusicStream(world.gameSound);
+    r.UpdateMusicStream(world.gameSound)
   }
 }
 

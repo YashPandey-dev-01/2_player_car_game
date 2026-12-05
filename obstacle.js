@@ -46,12 +46,12 @@ const addNewObstacle = function (obstacles, obstacleConfig, road, boundaryWidth,
   return obstacles;
 }
 
-const findSpeed = function (game, speed) {
-  return Number.isInteger(game.score / game.speedIncreasePoint) ? speed + 1 : speed;
+const findSpeed = function (game, speed, maxSpeed) {
+  return Number.isInteger(game.score / game.speedIncreasePoint) && maxSpeed > speed ? speed + 1 : speed;
 }
 
 const updateobstaclesPos = function (obstacles, obstacleConfig, game) {
-  obstacleConfig.speed = findSpeed(game, obstacleConfig.speed);
+  obstacleConfig.speed = findSpeed(game, obstacleConfig.speed, obstacleConfig.maxSpeed);
 
   for (const obs of obstacles) {
     obs.y += obstacleConfig.speed;
