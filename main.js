@@ -143,12 +143,12 @@ const loop = (world) => {
 
     update(world);
     draw(world);
-    playMusic(world.gameSound);
   }
 }
 
-const sketch = () => {
+const runGame = () => {
   const world = initializeGame();
+  playMusic(world.gameSound);
   loop(world);
 
   return world;
@@ -156,7 +156,7 @@ const sketch = () => {
 
 const main = () => {
   setup();
-  const world = sketch();
+  const world = runGame();
   tearDown(world);
 }
 
