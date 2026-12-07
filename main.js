@@ -25,6 +25,7 @@ const tearDown = (world) => {
 
 const initializeGame = () => {
   const gameSound = r.LoadMusicStream("sound.mp3");
+  r.PlayMusicStream(gameSound);
   const carTexture = r.LoadTexture("./images/car.png");
   const bgTexture = r.LoadTexture("./images/background.png");
 
@@ -131,10 +132,6 @@ const draw = (world) => {
   r.EndDrawing();
 }
 
-const playMusic = (sound) => {
-  r.PlayMusicStream(sound);
-}
-
 const loop = (world) => {
   while (!r.WindowShouldClose()) {
     if (r.IsKeyPressed(r.KEY_Q)) {
@@ -148,7 +145,6 @@ const loop = (world) => {
 
 const runGame = () => {
   const world = initializeGame();
-  playMusic(world.gameSound);
   loop(world);
 
   return world;

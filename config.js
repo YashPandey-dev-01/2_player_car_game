@@ -22,7 +22,7 @@ const road2 = {
 
 const background = {
   speed: 0,
-  initialSpeed: 12,
+  initialSpeed: 10,
   maxSpeed: 20,
 }
 
@@ -31,7 +31,7 @@ const roadStrips = {
   height: 70,
   gap: 150,
   speed: 0,
-  initialSpeed: 12,
+  initialSpeed: 10,
   maxSpeed: 20,
   boundaryStripsWidth: 30
 }
@@ -39,7 +39,7 @@ const roadStrips = {
 const obstacle = {
   width: 90,
   height: 120,
-  initialSpeed: 12,
+  initialSpeed: 10,
   maxSpeed: 20,
   speed: 0,
   carColors: [r.PINK, r.WHITE, r.GREEN, r.ORANGE, r.RAYWHITE, r.VIOLET, r.MAROON]
