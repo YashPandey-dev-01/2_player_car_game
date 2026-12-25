@@ -24,10 +24,8 @@ const tearDown = (world) => {
 }
 
 const initializeGame = () => {
-  const gameSound = r.LoadMusicStream("sound.mp3");
+  const { gameSound, carTexture, bgTexture } = loadAssets();
   r.PlayMusicStream(gameSound);
-  const carTexture = r.LoadTexture("./images/car.png");
-  const bgTexture = r.LoadTexture("./images/background.png");
 
   c.roadStrips.speed = c.roadStrips.initialSpeed;
   c.obstacle.speed = c.obstacle.initialSpeed;
@@ -35,6 +33,7 @@ const initializeGame = () => {
 
   const game = {
     isOver: false,
+    isEntryPhase: true,
     winner: null,
     score: 0,
     speedIncreasePoint: 1500
@@ -44,8 +43,9 @@ const initializeGame = () => {
 }
 
 const restartGameIfInstructed = (world) => {
+  // drawGameOver()
   if (r.IsKeyPressed(r.KEY_R)) {
-    Object.assign(world, initializeGame());
+    reset(world);
   }
 }
 
@@ -78,7 +78,11 @@ const updatePlayerCars = ({ car1, car2, road1, road2 }) => {
 }
 
 const update = (world) => {
-  world.game = gameFunctions.updateState(world);
+  // world.game = gameFunctions.updateState(world);
+
+  // while (world.game.isEntryPhase) {
+  //   // gameFunctions.takeGameEntry(world.game);
+  // }
 
   if (world.game.isOver) {
     restartGameIfInstructed(world);
@@ -92,6 +96,14 @@ const update = (world) => {
 
   r.UpdateMusicStream(world.gameSound);
   world.game.score += 1;
+}
+
+const updateAsPerState = (world) => {
+  if (world.state === "playing") {
+    update()
+  } else {
+    updateGameOver();
+  }
 }
 
 const drawRoads = (road1, road2) => {
@@ -132,6 +144,8 @@ const draw = (world) => {
   r.EndDrawing();
 }
 
+
+
 const loop = (world) => {
   while (!r.WindowShouldClose()) {
     if (r.IsKeyPressed(r.KEY_Q)) {
@@ -143,17 +157,24 @@ const loop = (world) => {
   }
 }
 
-const runGame = () => {
+const playGame = () => {
   const world = initializeGame();
   loop(world);
-
   return world;
 }
 
 const main = () => {
   setup();
-  const world = runGame();
+  const world = playGame();
+
   tearDown(world);
 }
 
 main();
+
+function loadAssets() {
+  const gameSound = r.LoadMusicStream("sound.mp3");
+  const carTexture = r.LoadTexture("./images/car.png");
+  const bgTexture = r.LoadTexture("./images/background.png");
+  return { gameSound, carTexture, bgTexture };
+}

@@ -21,7 +21,6 @@ const road2 = {
 }
 
 const background = {
-  speed: 0,
   initialSpeed: 10,
   maxSpeed: 20,
 }
@@ -30,7 +29,6 @@ const roadStrips = {
   width: 20,
   height: 70,
   gap: 150,
-  speed: 0,
   initialSpeed: 10,
   maxSpeed: 20,
   boundaryStripsWidth: 30
@@ -41,28 +39,28 @@ const obstacle = {
   height: 120,
   initialSpeed: 10,
   maxSpeed: 20,
-  speed: 0,
   carColors: [r.PINK, r.WHITE, r.GREEN, r.ORANGE, r.RAYWHITE, r.VIOLET, r.MAROON]
 }
 
-const car1 = {
-  x: road1.x + 20,
-  y: screen.height - 250,
+const carDefaults = {
   height: 120,
   width: 90,
   movementSpeed: 7,
   color: { r: 41, g: 121, b: 255, a: 255 },
+}
+
+const leftCar = {
+  ...carDefaults,
+  x: road1.x + 20,
+  y: screen.height - 250,
   moveLeftKey: r.KEY_A,
   moveRightKey: r.KEY_D
 }
 
-const car2 = {
+const rightCar = {
+  ...carDefaults,
   x: road2.x + 20,
   y: screen.height - 250,
-  height: 120,
-  width: 90,
-  movementSpeed: 7,
-  color: { r: 41, g: 121, b: 255, a: 255 },
   moveLeftKey: r.KEY_LEFT,
   moveRightKey: r.KEY_RIGHT
 }
@@ -80,7 +78,7 @@ module.exports = {
   roadStrips,
   colorPalette,
   obstacle,
-  car1,
-  car2,
+  car1: leftCar,
+  car2: rightCar,
   background
 }

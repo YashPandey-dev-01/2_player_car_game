@@ -73,6 +73,15 @@ const updateState = ({ obstacleCars1, obstacleCars2, car1, car2, game }) => {
   return game;
 }
 
+const takeGameEntry = (game) => {
+  //  r.DrawRectangle(0, 0, c.screen.width, c.screen.height, c.colorPalette.gameOver);
+  console.log("yash")
+  r.DrawText("Left Side Player Name:", 300, 700, 50, r.WHITE);
+  r.DrawText("Right Side Player Name:", 900, 700, 50, r.WHITE);
+  //press enter to play
+
+}
+
 const drawGameOverIfRequired = (game) => {
   if (game.isOver) {
     r.DrawRectangle(0, 0, c.screen.width, c.screen.height, c.colorPalette.gameOver);
@@ -87,5 +96,6 @@ const drawGameOverIfRequired = (game) => {
 module.exports = {
   updateState,
   createElements,
-  drawGameOverIfRequired
+  drawGameOverIfRequired,
+  takeGameEntry
 }
