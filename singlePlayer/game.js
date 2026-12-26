@@ -4,7 +4,7 @@ const { createRoad } = require("./road.js");
 const { createObstacles } = require("./obstacle.js");
 const { createBg } = require("./background.js");
 
-const createGame = function (screen) {
+const createGame = function (gameDimensions) {
   const getInitilalGameInfo = function () {
     return { timer: 0, score: 1, speedIncreasePoint: 10, state: "running", lifes: 3 };
   }
@@ -54,7 +54,7 @@ const createGame = function (screen) {
 
   const gameOverState = function () {
     if (r.IsKeyPressed(r.KEY_R)) {
-      road = createRoad(screen);
+      road = createRoad(gameDimensions);
       car = createCar(road);
       obstacles = createObstacles(road);
       gameInfo = getInitilalGameInfo();
@@ -97,12 +97,11 @@ const createGame = function (screen) {
 
   const sound = r.LoadMusicStream("./assets/sound.mp3");
 
-  let road = createRoad(screen);
+  let road = createRoad(gameDimensions);
   let car = createCar(road);
   let obstacles = createObstacles(road);
-  const background = createBg(screen);
+  const background = createBg(gameDimensions);
 
-  const gameDimensions = screen//trigger
   let gameInfo = getInitilalGameInfo();
 
   r.PlayMusicStream(sound);
@@ -128,8 +127,7 @@ const createGame = function (screen) {
     },
 
     draw: function () {
-      r.BeginDrawing();
-      r.ClearBackground(r.BLACK);
+
 
       background.draw();
       road.draw();
@@ -138,7 +136,7 @@ const createGame = function (screen) {
       drawGamePause();
       drawGameOver();
 
-      r.EndDrawing();
+
     }
   }
 }
