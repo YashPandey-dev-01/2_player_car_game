@@ -13,6 +13,7 @@ const createGame = function (gameDimensions, mode) {
       state: "running",
       lifes: 3,
       isCarHitObs: false,
+      isWinner: false,
     };
   }
 
@@ -57,6 +58,8 @@ const createGame = function (gameDimensions, mode) {
       return;
     }
 
+    if (r.IsKeyPressed(r.KEY_P)) gameInfo.state = "pause";
+
     if (!gameInfo.isCarHitObs) {
       gameInfo.state = "running";
     }
@@ -92,6 +95,7 @@ const createGame = function (gameDimensions, mode) {
     const width = r.GetScreenWidth();
     const height = r.GetScreenHeight();
 
+
     r.DrawRectangle(0, 0, width, height, bgColor);
 
     r.rlPushMatrix();
@@ -111,9 +115,13 @@ const createGame = function (gameDimensions, mode) {
   }
 
   const drawGameOver = function () {
-    if (gameInfo.state === "gameOver") {
-      drawMessage("  Game Over", " Press R to restart", r.DARKGRAY, r.BLACK);
-    }
+    // if (gameInfo.state === "gameOver") {
+    //   const img = r.LoadTexture("./assets/gameOver.png");
+    //   const source = { x: 0, y: 0, width: img.width, height: img.height };
+    //   const destination = { x: 0, y: 0, width: r.GetScreenWidth(), height: r.GetScreenHeight() };
+    //   const origin = r.Vector2(0, 0);
+    //   r.DrawTexturePro(img, source, destination, origin, 0, r.WHITE);
+    // }
   }
   //change function name
   let now = Date.now();
@@ -144,6 +152,14 @@ const createGame = function (gameDimensions, mode) {
 
   let gameInfo = getInitilalGameInfo();
 
+  const lifesImg = [
+    r.LoadTexture("./assets/0Life.png"),
+    r.LoadTexture("./assets/1Lifes.png"),
+    r.LoadTexture("./assets/2Lifes.png"),
+    r.LoadTexture("./assets/3Lifes.png")
+  ];
+
+
   r.PlayMusicStream(sound);
 
   return {
@@ -172,6 +188,25 @@ const createGame = function (gameDimensions, mode) {
       obstacles.draw();
       animateCarHittingObs();
       car.draw();
+
+      const scoreStr = `Score: ${gameInfo.score}`
+      const fontsize = 50
+      const test = r.MeasureText(scoreStr, fontsize)//change name
+
+      if (mode === "single") {
+        r.DrawRectangle(gameDimensions.width - test - 30, 5, test + 20, 55, { r: 20, g: 30, b: 45, a: 180 });
+        r.DrawText(scoreStr, gameDimensions.width - test - 20, 10, fontsize, r.WHITE);
+      }
+
+      //extract into function
+      r.DrawRectangle(10, 5, 110, 55, { r: 20, g: 30, b: 45, a: 180 });
+      const img = lifesImg[gameInfo.lifes];
+      const source = { x: 0, y: 0, width: img.width, height: img.height };
+      const destination = { x: 15, y: 10, width: 100, height: 50 };
+      const origin = r.Vector2(0, 0);
+      r.DrawTexturePro(img, source, destination, origin, 0, r.WHITE);
+
+
       drawGamePause();
       drawGameOver();
     },
@@ -182,6 +217,18 @@ const createGame = function (gameDimensions, mode) {
 
     changeGameState: function (target) {
       gameInfo.state = target;
+    },
+
+    toggleWinningStatus: function () {
+      gameInfo.isWinner = !gameInfo.isWinner;
+    },
+
+    isWinner: function () {
+      return gameInfo.isWinner;
+    },
+
+    getScore: function () {
+      return gameInfo.score;
     }
   }
 }

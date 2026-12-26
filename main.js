@@ -27,27 +27,60 @@ const setup = () => {
   return { games, mode, screen };
 }
 
-const handleMultiPlayerGameOver = (games) => {
-  if (games.game1.getGameState() === "gameOver") games.game2.changeGameState("gameOver");
-  if (games.game2.getGameState() === "gameOver") games.game1.changeGameState("gameOver");
+const handleMultiPlayerGameOver = (world) => {
+  const { games } = world;
+  if (games.game1.getGameState() === "gameOver" && games.game2.getGameState() === "gameOver") {
+    return;
+  }
+
+  if (games.game1.getGameState() === "gameOver") {
+    games.game2.changeGameState("gameOver");
+    games.game2.toggleWinningStatus();
+  }
+  else if (games.game2.getGameState() === "gameOver") {
+    games.game1.changeGameState("gameOver");
+    games.game1.toggleWinningStatus();
+  }
 }
 
-const update = (games, mode) => {
+const update = (world) => {
+  const { games, mode } = world;
+
   if (mode === "multi") {
     games.game1.update(r.KEY_A, r.KEY_D);
     games.game2.update(r.KEY_LEFT, r.KEY_RIGHT);
-    handleMultiPlayerGameOver(games);
+    handleMultiPlayerGameOver(world);
     return;
   }
 
   games.game1.update(r.KEY_LEFT, r.KEY_RIGHT);
 }
 
-const draw = (games, mode, screen) => {
+const draw = (world) => {
+  const { games, mode, screen } = world;
+
   r.BeginDrawing();
   r.ClearBackground(r.BLACK);
-
   games.game1.draw();
+  if (mode === "single" && games.game1.getGameState() === "gameOver") {
+    const img = r.LoadTexture("./assets/gameOver.png");
+    const source = { x: 0, y: 0, width: img.width, height: img.height };
+    const destination = { x: 0, y: 0, width: screen.width, height: screen.height };
+    const origin = r.Vector2(0, 0);
+    r.DrawTexturePro(img, source, destination, origin, 0, r.WHITE);
+
+
+    const scoreStr = `Score: ${games.game1.getScore()}`
+    const fontsize = 50
+    const test = r.MeasureText(scoreStr, fontsize)//change name
+
+
+    r.DrawText(scoreStr, 0.56 * screen.width - test, 0.65 * screen.height, fontsize, r.WHITE)
+
+
+
+  }
+
 
   if (mode === "multi") {
     r.rlPushMatrix();
@@ -56,17 +89,30 @@ const draw = (games, mode, screen) => {
     games.game2.draw();
 
     r.rlPopMatrix();
+
+    if (games.game1.isWinner()) {
+      const img = r.LoadTexture("./assets/leftPlayerWon.png");
+      const source = { x: 0, y: 0, width: img.width, height: img.height };
+      const destination = { x: 0, y: 0, width: screen.width, height: screen.height };
+      const origin = r.Vector2(0, 0);
+      r.DrawTexturePro(img, source, destination, origin, 0, r.WHITE);
+    }
+    if (games.game2.isWinner()) {
+      const img = r.LoadTexture("./assets/rightPlayerWon.png");
+      const source = { x: 0, y: 0, width: img.width, height: img.height };
+      const destination = { x: 0, y: 0, width: screen.width, height: screen.height };
+      const origin = r.Vector2(0, 0);
+      r.DrawTexturePro(img, source, destination, origin, 0, r.WHITE);
+    }
   }
 
   r.EndDrawing();
 }
 
 const loop = (world) => {
-  const { games, mode, screen } = world;
-
   while (!r.WindowShouldClose()) {
-    update(games, mode);
-    draw(games, mode, screen);
+    update(world);
+    draw(world);
   }
 }
 
