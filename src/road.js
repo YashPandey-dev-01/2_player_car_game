@@ -1,9 +1,8 @@
 const r = require("raylib");
 
-const createRoad = function (gameDimension) {
+const createRoad = function (gameDimension, mode) {
   const createStrip = function (stripY) {
     const x = roadShape.x + ((0.5 * roadShape.width) - (0.5 * roadStrips.width));
-
     return {
       x,
       y: stripY,
@@ -59,7 +58,7 @@ const createRoad = function (gameDimension) {
     }
   }
 
-  const roadWidth = 530;
+  const roadWidth = (mode === "multi") ? 400 : 520;
 
   const roadShape = {
     x: (gameDimension.width / 2) - (roadWidth / 2),

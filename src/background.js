@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const createBg = function (gameDimensions) {
+const createBg = function (gameDimensions, mode) {
   const isSpeedIncrementPossible = function (gameInfo) {
     return Number.isInteger(gameInfo.score / gameInfo.speedIncreasePoint) &&
       speedThreshold > speed;
@@ -58,11 +58,10 @@ const createBg = function (gameDimensions) {
 
   const speedThreshold = 16;
   let speed = 8;
-  let currTexture;
+  const currTexture = (mode === "multi") ? multiPlayerTextures : singlePlayerTextures;;
 
   return {
-    update: function (dt, gameInfo, mode) {
-      currTexture = (mode === "single") ? singlePlayerTextures : multiPlayerTextures;
+    update: function (dt, gameInfo) {
       updateBgPos(dt, gameInfo);
       handleBgOutOfBound();
     },

@@ -13,28 +13,34 @@ const setup = () => {
   r.SetTargetFPS(FPS);
   r.InitAudioDevice();
 
-  const mode = "multi";
+  const mode = process.argv.at(-1);
   let games;
 
-  if (mode === "single") {
-    const gameDimensions = { ...screen };
-    games = { game1: createGame(gameDimensions), game2: null };
-  } else {
+  if (mode === "multi") {
     const gameDimensions = { ...screen, width: screen.width / 2 };
-    games = { game1: createGame(gameDimensions), game2: createGame(gameDimensions) };
+    games = { game1: createGame(gameDimensions, mode), game2: createGame(gameDimensions, mode) };
+  } else {
+    const gameDimensions = { ...screen };
+    games = { game1: createGame(gameDimensions, mode), game2: null };
   }
 
   return { games, mode, screen };
+}
+
+const handleMultiPlayerGameOver = (games) => {
+  if (games.game1.getGameState() === "gameOver") games.game2.changeGameState("gameOver");
+  if (games.game2.getGameState() === "gameOver") games.game1.changeGameState("gameOver");
 }
 
 const update = (games, mode) => {
   if (mode === "multi") {
     games.game1.update(r.KEY_A, r.KEY_D);
     games.game2.update(r.KEY_LEFT, r.KEY_RIGHT);
+    handleMultiPlayerGameOver(games);
     return;
   }
 
-  games.game1.update(r.KEY_A, r.KEY_D);
+  games.game1.update(r.KEY_LEFT, r.KEY_RIGHT);
 }
 
 const draw = (games, mode, screen) => {
@@ -45,7 +51,7 @@ const draw = (games, mode, screen) => {
 
   if (mode === "multi") {
     r.rlPushMatrix();
-    r.rlTranslatef(screen.width / 2, 0, 0);
+    r.rlTranslatef((screen.width / 2) + 10, 0, 0);
 
     games.game2.draw();
 

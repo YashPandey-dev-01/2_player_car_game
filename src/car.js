@@ -54,6 +54,10 @@ const createCar = function (road) {
       r.DrawTexturePro(texture, source, shape, origin, 0, color);
     },
 
+    changeCarOpacity: function (alpha) {
+      color.a = alpha;
+    },
+
     getShape: function () {
       return { ...shape };
     }
