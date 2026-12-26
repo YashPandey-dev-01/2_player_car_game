@@ -11,7 +11,7 @@ const createObstacles = function (road) {
 
     const colorIndex = r.GetRandomValue(0, colors.length - 1);
 
-    return { shape, color: colors[colorIndex] };
+    return { shape, color: colors[colorIndex], isHitByCar: false };
   }
 
   const isObstacleOutOfBound = (y, height) => y - height > r.GetScreenHeight();
@@ -75,6 +75,15 @@ const createObstacles = function (road) {
 
     getShape: function (obsIdx) {
       return { ...obstacles[obsIdx].shape };
+    },
+
+    isAlreadyCollided: function (obsIdx) {
+      return obstacles[obsIdx].isHitByCar;
+    },
+
+    toggleCollisionStatus: function (obsIdx) {
+      const obs = obstacles[obsIdx]
+      obs.isHitByCar = !obs.isHitByCar;
     }
   }
 }
