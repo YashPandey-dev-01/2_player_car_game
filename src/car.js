@@ -1,4 +1,5 @@
 const r = require("raylib");
+const { findSpeed } = require("./utils");
 
 const createCar = function (road) {
   const moveLeft = function () {
@@ -9,19 +10,10 @@ const createCar = function (road) {
     shape.x += speed;
   };
 
-  const isSpeedIncrementPossible = function (gameInfo) {
-    return Number.isInteger(gameInfo.score / gameInfo.speedIncreasePoint) &&
-      speedThreshold > speed
-  }
-
-  const findSpeed = function (dt, gameInfo) {
-    return isSpeedIncrementPossible(gameInfo) ? speed + (1 * dt) : speed;
-  }
-
   const changeCarPos = function (moveLeftKey, moveRightKey) {
     if (r.IsKeyDown(moveLeftKey)) moveLeft();
     if (r.IsKeyDown(moveRightKey)) moveRight();
-  }
+  };
 
   const carHeight = 100;
   const carWidth = 60;
@@ -41,7 +33,7 @@ const createCar = function (road) {
 
   return {
     update: function (dt, gameInfo, moveLeftKey, moveRightKey) {
-      speed = findSpeed(dt, gameInfo);
+      speed = findSpeed(dt, gameInfo, speed, speedThreshold);
       changeCarPos(moveLeftKey, moveRightKey);
 
       if (!road.isInsideLeftEdge(shape.x)) shape.x = road.getLeftMostPossibleX();
@@ -61,9 +53,9 @@ const createCar = function (road) {
     getShape: function () {
       return { ...shape };
     }
-  }
-}
+  };
+};
 
 module.exports = {
   createCar
-}
+};
