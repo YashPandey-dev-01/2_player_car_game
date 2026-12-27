@@ -1,4 +1,5 @@
 const r = require("raylib");
+const { findSpeed } = require("./utils");
 
 const createRoad = function (gameDimension, mode) {
   const createStrip = function (stripY) {
@@ -8,8 +9,8 @@ const createRoad = function (gameDimension, mode) {
       y: stripY,
       width: roadStrips.width,
       height: roadStrips.height,
-    }
-  }
+    };
+  };
 
   const createStrips = function (n) {
     const strips = [];
@@ -22,7 +23,7 @@ const createRoad = function (gameDimension, mode) {
     }
 
     return strips;
-  }
+  };
 
   const isStripOutsideBound = (y, height) => (y - height) > r.GetScreenHeight();
 
@@ -30,7 +31,7 @@ const createRoad = function (gameDimension, mode) {
     const y = strips[0].y - (roadStrips.gap + roadStrips.height);
 
     return { ...strips[0], y };
-  }
+  };
 
   const handleStripOutOfBound = function () {
     if (isStripOutsideBound(strips.at(-1).y, strips.at(-1).height)) {
@@ -39,24 +40,15 @@ const createRoad = function (gameDimension, mode) {
       strips.unshift(newStrip);
       strips.pop();
     }
-  }
-
-  const isSpeedIncrementPossible = (gameInfo) => {
-    return Number.isInteger(gameInfo.score / gameInfo.speedIncreasePoint) &&
-      roadStrips.speedThreshold > roadStrips.speed
-  }
-
-  const findSpeed = (dt, gameInfo, speed) => {
-    return isSpeedIncrementPossible(gameInfo) ? speed + (1 * dt) : speed;
-  }
+  };
 
   const updateStripsPos = (dt, gameInfo) => {
-    roadStrips.speed = findSpeed(dt, gameInfo, roadStrips.speed);
+    roadStrips.speed = findSpeed(dt, gameInfo, roadStrips.speed, roadStrips.speedThreshold);
 
     for (const strip of strips) {
       strip.y += roadStrips.speed;
     }
-  }
+  };
 
   const roadWidth = (mode === "multi") ? 400 : 520;
 
@@ -113,8 +105,8 @@ const createRoad = function (gameDimension, mode) {
     getRightMostPossibleX: function (width) {
       return (roadShape.x + roadShape.width) - width;
     }
-  }
-}
+  };
+};
 
 module.exports = {
   createRoad
