@@ -34,13 +34,13 @@ const createGame = function (gameDimensions, mode) {
   const updateGameInfo = function () {
     const collisionInfo = getCollisionInfo();
 
-    if (collisionInfo.hasCollided) {
-      gameInfo.lifes -= 1
-      obstacles.deleteObs(collisionInfo.obsIdx);
-      gameInfo.isCarHitObs = true;
-      gameInfo.state = "hitObs";
-      return;
-    }
+    // if (collisionInfo.hasCollided) {
+    //   gameInfo.lifes -= 1
+    //   obstacles.deleteObs(collisionInfo.obsIdx);
+    //   gameInfo.isCarHitObs = true;
+    //   gameInfo.state = "hitObs";
+    //   return;
+    // }
 
     if (r.IsKeyPressed(r.KEY_P)) gameInfo.state = "pause";
 

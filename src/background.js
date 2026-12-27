@@ -1,15 +1,7 @@
 const r = require("raylib");
+const { findSpeed } = require("./utils");
 
 const createBg = function (gameDimensions, mode) {
-  const isSpeedIncrementPossible = function (gameInfo) {
-    return Number.isInteger(gameInfo.score / gameInfo.speedIncreasePoint) &&
-      speedThreshold > speed;
-  }
-
-  const findSpeed = function (dt, gameInfo) {
-    return isSpeedIncrementPossible(gameInfo) ? speed + (1 * dt) : speed;
-  }
-
   const handleBgOutOfBound = function () {
     const screenHeight = r.GetScreenHeight();
     const firstDest = currTexture.destinations[0];
@@ -21,15 +13,15 @@ const createBg = function (gameDimensions, mode) {
       currTexture.destinations.shift();
       currTexture.destinations.push(newDestination);
     }
-  }
+  };
 
   const updateBgPos = function (dt, gameInfo) {
-    speed = findSpeed(dt, gameInfo);
+    speed = findSpeed(dt, gameInfo, speed, speedThreshold);
 
     for (const destination of currTexture.destinations) {
       destination.y += speed;
     }
-  }
+  };
 
   const { width, height } = gameDimensions;
 
@@ -47,18 +39,18 @@ const createBg = function (gameDimensions, mode) {
     source: { x: 0, y: 0, width: singlePlayerBg.width, height: singlePlayerBg.height },
     origin: r.Vector2(0, 0),
     destinations: textureDestinations
-  }
+  };
 
   const multiPlayerTextures = {
     img: multiPlayerBg,
     source: { x: 0, y: 0, width: multiPlayerBg.width, height: multiPlayerBg.height },
     origin: r.Vector2(0, 0),
     destinations: textureDestinations
-  }
+  };
 
+  const currTexture = (mode === "multi") ? multiPlayerTextures : singlePlayerTextures;
   const speedThreshold = 16;
   let speed = 8;
-  const currTexture = (mode === "multi") ? multiPlayerTextures : singlePlayerTextures;;
 
   return {
     update: function (dt, gameInfo) {
@@ -71,8 +63,8 @@ const createBg = function (gameDimensions, mode) {
         r.DrawTexturePro(currTexture.img, currTexture.source, destination, currTexture.origin, 0, r.WHITE);
       }
     }
-  }
-}
+  };
+};
 
 module.exports = {
   createBg
