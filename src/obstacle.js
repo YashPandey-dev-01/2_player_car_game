@@ -1,4 +1,5 @@
 const r = require("raylib");
+const { findSpeed } = require("./utils");
 
 const createObstacles = function (road) {
   const createObs = function () {
@@ -12,7 +13,7 @@ const createObstacles = function (road) {
     const colorIndex = r.GetRandomValue(0, colors.length - 1);
 
     return { shape, color: colors[colorIndex] };
-  }
+  };
 
   const isObstacleOutOfBound = (y, height) => y - height > r.GetScreenHeight();
 
@@ -20,7 +21,7 @@ const createObstacles = function (road) {
     if (isObstacleOutOfBound(obstacles.at(-1).shape.y, obstacles.at(-1).shape.height)) {
       obstacles.pop();
     }
-  }
+  };
 
   const isObstacleOnScreen = (y) => y > 0;
 
@@ -29,29 +30,21 @@ const createObstacles = function (road) {
       const newObs = createObs();
       obstacles.unshift(newObs);
     }
-  }
-
-  const isSpeedIncrementPossible = (gameInfo) => {
-    return Number.isInteger(gameInfo.score / gameInfo.speedIncreasePoint) &&
-      speedThreshold > speed
-  }
-
-  const findSpeed = function (dt, gameInfo) {
-    return isSpeedIncrementPossible(gameInfo) ? speed + (1 * dt) : speed;
-  }
+  };
 
   const updateobstaclesPos = function (dt, gameInfo) {
-    speed = findSpeed(dt, gameInfo);
+    speed = findSpeed(dt, gameInfo, speed, speedThreshold);
 
     for (const obs of obstacles) {
       obs.shape.y += speed;
     }
-  }
+  };
 
   const colors = [r.PINK, r.WHITE, r.GREEN, r.ORANGE, r.RAYWHITE, r.VIOLET, r.MAROON];
   const carWidth = 60;
   const obstacles = [createObs()];
   const texture = r.LoadTexture("./assets/car.png");
+
   const speedThreshold = 20;
   let speed = 10;
 
@@ -80,8 +73,8 @@ const createObstacles = function (road) {
     deleteObs: function (obsIdx) {
       obstacles.splice(obsIdx, 1);
     }
-  }
-}
+  };
+};
 
 module.exports = {
   createObstacles
