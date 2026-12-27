@@ -92,12 +92,11 @@ const createGame = function (gameDimensions, mode) {
 
   const gameOverState = function () {
     if (r.IsKeyPressed(r.KEY_R)) {
+      background = createBg(gameDimensions, mode);
       road = createRoad(gameDimensions, mode);
       car = createCar(road);
       obstacles = createObstacles(road);
       gameInfo = getInitilalGameInfo();
-
-      gameInfo.state = "running";
     }
   };
 
@@ -156,7 +155,7 @@ const createGame = function (gameDimensions, mode) {
   };
 
   const drawLifes = function () {
-    const img = lifesImg[gameInfo.lifes];
+    const img = livesImg[gameInfo.lifes];
     const source = { x: 0, y: 0, width: img.width, height: img.height };
     const destination = { x: 15, y: 10, width: 100, height: 50 };
     const origin = r.Vector2(0, 0);
@@ -165,18 +164,18 @@ const createGame = function (gameDimensions, mode) {
     r.DrawTexturePro(img, source, destination, origin, 0, r.WHITE);
   };
 
-  const background = createBg(gameDimensions, mode);
+  let background = createBg(gameDimensions, mode);
   let road = createRoad(gameDimensions, mode);
   let car = createCar(road);
   let obstacles = createObstacles(road);
 
   let gameInfo = getInitilalGameInfo();
 
-  const lifesImg = [
+  const livesImg = [
     r.LoadTexture("./assets/0Life.png"),
-    r.LoadTexture("./assets/1Lifes.png"),
-    r.LoadTexture("./assets/2Lifes.png"),
-    r.LoadTexture("./assets/3Lifes.png")
+    r.LoadTexture("./assets/1Life.png"),
+    r.LoadTexture("./assets/2Lives.png"),
+    r.LoadTexture("./assets/3Lives.png")
   ];
 
   return {
