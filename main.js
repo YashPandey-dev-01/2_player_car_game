@@ -96,7 +96,7 @@ const drawMultiPlayerMode = (game1, game2, textures, screen) => {
 };
 
 const drawFinalScore = (game, screen) => {
-  const scoreText = `Score: ${game.getScore()}`;
+  const scoreText = `Score : ${game.getScore()}`;
   const fontsize = 50;
   const textSize = r.MeasureText(scoreText, fontsize);
 

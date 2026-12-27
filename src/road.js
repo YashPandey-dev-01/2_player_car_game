@@ -110,4 +110,4 @@ const createRoad = function (gameDimension, mode) {
 
 module.exports = {
   createRoad
-}
+};

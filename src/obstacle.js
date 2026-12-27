@@ -78,4 +78,4 @@ const createObstacles = function (road) {
 
 module.exports = {
   createObstacles
-}
+};

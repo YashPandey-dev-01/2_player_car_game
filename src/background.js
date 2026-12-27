@@ -68,4 +68,4 @@ const createBg = function (gameDimensions, mode) {
 
 module.exports = {
   createBg
-}
+};

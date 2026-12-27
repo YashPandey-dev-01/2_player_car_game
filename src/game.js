@@ -15,11 +15,28 @@ const createGame = function (gameDimensions, mode) {
       isCarHitObs: false,
       isWinner: false,
     };
-  }
+  };
+
+  const createHitAnimationHelper = function () {
+    let now = Date.now();
+    let totalSecs = 0;
+
+    return function () {
+      if (Date.now() - now < 500) {
+        const opacity = (totalSecs % 5 === 0) ? 0 : 255;
+        car.changeCarOpacity(opacity);
+        totalSecs++;
+        return;
+      }
+
+      car.changeCarOpacity(255);
+      gameInfo.isCarHitObs = false;
+    };
+  };
 
   const isCollisionOccur = function (obsIdx) {
     return r.CheckCollisionRecs(obstacles.getShape(obsIdx), car.getShape())
-  }
+  };
 
   const getCollisionInfo = function () {
     for (let obsIdx = 0; obsIdx < obstacles.getTotalObsCount(); obsIdx++) {
@@ -29,30 +46,38 @@ const createGame = function (gameDimensions, mode) {
     }
 
     return { hasCollided: false, obsIdx: null };
-  }
+  };
 
-  const updateGameInfo = function () {
-    const collisionInfo = getCollisionInfo();
-
-    // if (collisionInfo.hasCollided) {
-    //   gameInfo.lifes -= 1
-    //   obstacles.deleteObs(collisionInfo.obsIdx);
-    //   gameInfo.isCarHitObs = true;
-    //   gameInfo.state = "hitObs";
-    //   return;
-    // }
-
-    if (r.IsKeyPressed(r.KEY_P)) gameInfo.state = "pause";
-
-    gameInfo.timer += r.GetFrameTime();
+  const updateScore = function (dt) {
+    gameInfo.timer += dt;
 
     if (gameInfo.timer > 1) {
       gameInfo.score += 1;
       gameInfo.timer = 0;
     }
-  }
+  };
+
+  const updateGameInfo = function (dt) {
+    const collisionInfo = getCollisionInfo();
+
+    if (collisionInfo.hasCollided) {
+      gameInfo.lifes -= 1;
+      gameInfo.isCarHitObs = true;
+      gameInfo.state = "hitObs";
+      gameInfo.hitAnimationHelper = createHitAnimationHelper();
+
+      obstacles.deleteObs(collisionInfo.obsIdx);
+      return;
+    }
+
+    if (r.IsKeyPressed(r.KEY_P)) gameInfo.state = "pause";
+
+    updateScore(dt);
+  };
 
   const hitObsState = function () {
+    gameInfo.hitAnimationHelper();
+
     if (gameInfo.lifes === 0) {
       gameInfo.state = "gameOver";
       return;
@@ -63,7 +88,7 @@ const createGame = function (gameDimensions, mode) {
     if (!gameInfo.isCarHitObs) {
       gameInfo.state = "running";
     }
-  }
+  };
 
   const gameOverState = function () {
     if (r.IsKeyPressed(r.KEY_R)) {
@@ -74,7 +99,7 @@ const createGame = function (gameDimensions, mode) {
 
       gameInfo.state = "running";
     }
-  }
+  };
 
   const runningState = function (moveLeftKey, moveRightKey) {
     const dt = r.GetFrameTime();
@@ -84,17 +109,16 @@ const createGame = function (gameDimensions, mode) {
     obstacles.update(dt, gameInfo);
     car.update(dt, gameInfo, moveLeftKey, moveRightKey);
 
-    updateGameInfo();
-  }
+    updateGameInfo(dt);
+  };
 
   const pauseState = function () {
     if (r.IsKeyPressed(r.KEY_P)) gameInfo.state = "running";
-  }
+  };
 
   const drawMessage = function (heading, description, textColor, bgColor) {
     const width = r.GetScreenWidth();
     const height = r.GetScreenHeight();
-
 
     r.DrawRectangle(0, 0, width, height, bgColor);
 
@@ -105,50 +129,46 @@ const createGame = function (gameDimensions, mode) {
     r.DrawText(description, 0.35 * width, 0.4 * height, 50, textColor);
 
     r.rlPopMatrix();
-  }
+  };
 
   const drawGamePause = function () {
     if (gameInfo.state === "pause") {
       const bgColor = { r: 255, g: 255, b: 255, a: 200 };
       drawMessage("Game Paused", "Press P to continue", r.BLACK, bgColor)
     }
-  }
+  };
 
-  const drawGameOver = function () {
-    // if (gameInfo.state === "gameOver") {
-    //   const img = r.LoadTexture("./assets/gameOver.png");
-    //   const source = { x: 0, y: 0, width: img.width, height: img.height };
-    //   const destination = { x: 0, y: 0, width: r.GetScreenWidth(), height: r.GetScreenHeight() };
-    //   const origin = r.Vector2(0, 0);
-    //   r.DrawTexturePro(img, source, destination, origin, 0, r.WHITE);
-    // }
-  }
-  //change function name
-  let now = Date.now();
-  let i = 0;
-  const animateCarHittingObs = function () {
-    if (gameInfo.isCarHitObs && (Date.now() - now < 500)) {
-      if (i % 5 !== 0) {
-        car.changeCarOpacity(255);
-      } else {
-        car.changeCarOpacity(0);
-      }
-      i++;
+  const drawScore = function () {
+    if (mode === "multi") return;
 
-      return;
-    }
-    car.changeCarOpacity(255);
-    gameInfo.isCarHitObs = false;
-    i = 0;
-    now = Date.now();
-  }
+    const scoreText = `Score: ${gameInfo.score}`;
+    const fontsize = 50;
+    const textSize = r.MeasureText(scoreText, fontsize);
 
+    r.DrawRectangle(
+      gameDimensions.width - textSize - 30,
+      5,
+      textSize + 20,
+      55,
+      { r: 20, g: 30, b: 45, a: 180 }
+    );
+    r.DrawText(scoreText, gameDimensions.width - textSize - 20, 10, fontsize, r.WHITE);
+  };
 
+  const drawLifes = function () {
+    const img = lifesImg[gameInfo.lifes];
+    const source = { x: 0, y: 0, width: img.width, height: img.height };
+    const destination = { x: 15, y: 10, width: 100, height: 50 };
+    const origin = r.Vector2(0, 0);
 
+    r.DrawRectangle(10, 5, 110, 55, { r: 20, g: 30, b: 45, a: 180 });
+    r.DrawTexturePro(img, source, destination, origin, 0, r.WHITE);
+  };
+
+  const background = createBg(gameDimensions, mode);
   let road = createRoad(gameDimensions, mode);
   let car = createCar(road);
   let obstacles = createObstacles(road);
-  const background = createBg(gameDimensions, mode);
 
   let gameInfo = getInitilalGameInfo();
 
@@ -159,13 +179,8 @@ const createGame = function (gameDimensions, mode) {
     r.LoadTexture("./assets/3Lifes.png")
   ];
 
-
-
-
   return {
     update: function (moveLeftKey, moveRightKey) {
-
-
       switch (gameInfo.state) {
         case "running":
           runningState(moveLeftKey, moveRightKey);
@@ -186,29 +201,12 @@ const createGame = function (gameDimensions, mode) {
       background.draw();
       road.draw();
       obstacles.draw();
-      animateCarHittingObs();
       car.draw();
 
-      const scoreStr = `Score: ${gameInfo.score}`
-      const fontsize = 50
-      const test = r.MeasureText(scoreStr, fontsize)//change name
-
-      if (mode === "single") {
-        r.DrawRectangle(gameDimensions.width - test - 30, 5, test + 20, 55, { r: 20, g: 30, b: 45, a: 180 });
-        r.DrawText(scoreStr, gameDimensions.width - test - 20, 10, fontsize, r.WHITE);
-      }
-
-      //extract into function
-      r.DrawRectangle(10, 5, 110, 55, { r: 20, g: 30, b: 45, a: 180 });
-      const img = lifesImg[gameInfo.lifes];
-      const source = { x: 0, y: 0, width: img.width, height: img.height };
-      const destination = { x: 15, y: 10, width: 100, height: 50 };
-      const origin = r.Vector2(0, 0);
-      r.DrawTexturePro(img, source, destination, origin, 0, r.WHITE);
-
+      drawScore();
+      drawLifes();
 
       drawGamePause();
-      drawGameOver();
     },
 
     getGameState: function () {
@@ -230,9 +228,9 @@ const createGame = function (gameDimensions, mode) {
     getScore: function () {
       return gameInfo.score;
     }
-  }
-}
+  };
+};
 
 module.exports = {
   createGame
-}
+};
