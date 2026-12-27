@@ -143,7 +143,7 @@ const createGame = function (gameDimensions, mode) {
     now = Date.now();
   }
 
-  const sound = r.LoadMusicStream("./assets/sound.mp3");
+
 
   let road = createRoad(gameDimensions, mode);
   let car = createCar(road);
@@ -160,11 +160,11 @@ const createGame = function (gameDimensions, mode) {
   ];
 
 
-  r.PlayMusicStream(sound);
+
 
   return {
     update: function (moveLeftKey, moveRightKey) {
-      r.UpdateMusicStream(sound);
+
 
       switch (gameInfo.state) {
         case "running":
